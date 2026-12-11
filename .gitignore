@@ -1,0 +1,14 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Local preview artefacts
+__pycache__/
+*.pyc
+.cache/
+node_modules/
+
+# Screenshots taken while verifying a site
+/.shots/

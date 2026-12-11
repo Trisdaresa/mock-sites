@@ -1,0 +1,11 @@
+# Normalise line endings so a clone on Windows/WSL does not hand back CRLF scripts.
+* text=auto eol=lf
+*.sh   text eol=lf
+*.py   text eol=lf
+*.html text eol=lf
+*.css  text eol=lf
+*.js   text eol=lf
+*.md   text eol=lf
+*.zip  binary
+*.png  binary
+*.jpg  binary

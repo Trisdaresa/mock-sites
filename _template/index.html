@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__NAME__ — __TAGLINE__</title>
+<meta name="description" content="__NAME__: one line that says what this is and who it is for.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- 1. NAV ------------------------------------------------------------------>
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="logo" href="#"><span class="logo__mark">__</span>__SLUG__</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#products">Product</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <div class="nav__mobile-cta">
+        <a class="btn btn--ghost" href="#pricing">Log in</a>
+        <a class="btn btn--primary" href="#pricing">Start free</a>
+      </div>
+    </nav>
+    <div class="hdr__actions">
+      <a class="link-quiet" href="#pricing">Log in</a>
+      <a class="btn btn--primary btn--sm" href="#pricing">Start free</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 2. HERO — the one action the page exists for goes here, inline ------->
+  <section class="hero">
+    <div class="wrap hero__in">
+      <p class="eyebrow">__TAGLINE__</p>
+      <h1>A headline that promises the outcome<br>not the feature.</h1>
+      <p class="hero__sub">Two lines of proof: what it does, for whom, and what it removes from their day.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="#pricing">Primary action</a>
+        <a class="btn btn--ghost btn--lg" href="#features">Secondary action</a>
+      </div>
+      <p class="hero__fine">Risk-reducer · guarantee · no card needed</p>
+    </div>
+  </section>
+
+  <!-- 3. TRUST BAND -------------------------------------------------------->
+  <section class="trust">
+    <div class="wrap trust__in">
+      <div class="trust__stat"><b>0k</b><span>metric</span></div>
+      <div class="trust__stat"><b>0/0</b><span>metric</span></div>
+      <div class="trust__stat"><b>0%</b><span>metric</span></div>
+      <div class="trust__stat"><b>0m</b><span>metric</span></div>
+    </div>
+  </section>
+
+  <!-- 4. PRODUCT CARDS ----------------------------------------------------->
+  <section class="sec" id="products">
+    <div class="wrap">
+      <header class="sec__head">
+        <h2>What you get</h2>
+        <p>One sentence framing the group, not repeating the individual cards.</p>
+      </header>
+      <div class="cards">
+        <article class="card">
+          <h3>Piece one</h3>
+          <p>What it is, in the user's terms.</p>
+          <ul class="ticks"><li>Benefit</li><li>Benefit</li><li>Benefit</li></ul>
+          <a class="card__link" href="#pricing">From $0 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card">
+          <h3>Piece two</h3>
+          <p>What it is, in the user's terms.</p>
+          <ul class="ticks"><li>Benefit</li><li>Benefit</li><li>Benefit</li></ul>
+          <a class="card__link" href="#pricing">From $0 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card">
+          <h3>Piece three</h3>
+          <p>What it is, in the user's terms.</p>
+          <ul class="ticks"><li>Benefit</li><li>Benefit</li><li>Benefit</li></ul>
+          <a class="card__link" href="#pricing">From $0 <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FEATURE SPLIT — build the visual out of divs, never a stock photo ->
+  <section class="sec sec--alt" id="features">
+    <div class="wrap">
+      <header class="sec__head"><h2>Built so you don't have to think about it</h2></header>
+      <div class="split">
+        <div class="split__txt">
+          <span class="badge">Category</span>
+          <h3>Feature stated as the outcome</h3>
+          <p>Why it matters, in one paragraph. Then the specifics.</p>
+          <ul class="ticks ticks--lg"><li>Specific</li><li>Specific</li><li>Specific</li></ul>
+        </div>
+        <div class="split__viz">
+          <div class="viz">
+            <div class="viz__row"><span class="dot dot--ok"></span> Status row <b>value</b></div>
+            <div class="viz__row"><span class="dot dot--ok"></span> Status row <b>value</b></div>
+            <div class="viz__cap">UI mock caption</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRICING — intro and renewal together, toggle arithmetic honest ---->
+  <section class="sec" id="pricing">
+    <div class="wrap">
+      <header class="sec__head">
+        <h2>Pricing</h2>
+        <p>Billed annually. Cancel inside 30 days for a full refund.</p>
+      </header>
+      <div class="toggle" role="group" aria-label="Billing period">
+        <button class="toggle__btn is-on" data-cycle="year" aria-pressed="true">Annual</button>
+        <button class="toggle__btn" data-cycle="month" aria-pressed="false">Monthly</button>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>Basic</h3>
+          <p class="plan__for">Who it is for</p>
+          <p class="plan__price"><span class="cur">$</span><span class="amt" data-year="0.00" data-month="0.00">0.00</span><span class="per">/mo</span></p>
+          <p class="plan__note" data-year="billed yearly · renews at …" data-month="billed monthly">billed yearly · renews at …</p>
+          <a class="btn btn--ghost btn--full" href="#pricing">Choose Basic</a>
+          <ul class="ticks"><li>Limit</li><li>Limit</li><li>Limit</li></ul>
+        </article>
+        <article class="plan plan--best">
+          <span class="pill pill--center">Most popular</span>
+          <h3>Pro</h3>
+          <p class="plan__for">Who it is for</p>
+          <p class="plan__price"><span class="cur">$</span><span class="amt" data-year="0.00" data-month="0.00">0.00</span><span class="per">/mo</span></p>
+          <p class="plan__note" data-year="billed yearly · renews at …" data-month="billed monthly">billed yearly · renews at …</p>
+          <a class="btn btn--primary btn--full" href="#pricing">Choose Pro</a>
+          <ul class="ticks"><li>Limit</li><li>Limit</li><li>Limit</li><li>Limit</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ --------------------------------------------------------------->
+  <section class="sec sec--alt" id="faq">
+    <div class="wrap wrap--narrow">
+      <header class="sec__head"><h2>Questions, answered</h2></header>
+      <div class="faq">
+        <details open><summary>Objection one?</summary><p>The answer that removes it.</p></details>
+        <details><summary>Objection two?</summary><p>The answer that removes it.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CLOSING CTA ------------------------------------------------------->
+  <section class="sec">
+    <div class="wrap">
+      <div class="cta">
+        <div><h3>Ready?</h3><p>Restate the risk-reducer.</p></div>
+        <a class="btn btn--primary btn--lg" href="#pricing">Start free</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 9. FOOTER -------------------------------------------------------------->
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <div class="ftr__brand">
+      <a class="logo logo--ftr" href="#"><span class="logo__mark">__</span>__SLUG__</a>
+      <p>One sentence about the business.</p>
+    </div>
+    <nav class="ftr__cols" aria-label="Footer">
+      <div><h4>Product</h4><a href="#products">A</a><a href="#pricing">Pricing</a></div>
+      <div><h4>Company</h4><a href="#faq">FAQ</a><a href="#pricing">Contact</a></div>
+      <div><h4>Legal</h4><a href="#faq">Terms</a><a href="#faq">Privacy</a></div>
+    </nav>
+  </div>
+  <div class="wrap ftr__bottom">
+    <p>© <span id="yr">2026</span> __NAME__. Demo site — not affiliated with __MODELLED__.</p>
+    <p>Prices in USD.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

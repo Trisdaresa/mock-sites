@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock sites — layout studies</title>
+<meta name="description" content="A collection of mock marketing websites, each modelled on a real site's layout architecture with original copy.">
+<style>
+  :root{
+    --ink:#0b1220; --ink-2:#3b4657; --ink-3:#6b7688; --line:#e3e8ef;
+    --bg:#fff; --bg-alt:#f6f8fb; --brand:#0057ff; --r:14px;
+    --shadow:0 1px 2px rgba(11,18,32,.06),0 10px 30px rgba(11,18,32,.07);
+    --ff:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--ff);color:var(--ink);line-height:1.55;background:var(--bg-alt);
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  header{padding:64px 0 36px;background:radial-gradient(120% 90% at 50% -20%,#eaf1ff,#f6f8fb 70%)}
+  .kicker{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--brand);background:#fff;border:1px solid #d6e3ff;padding:6px 13px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:clamp(30px,4.6vw,46px);font-weight:800}
+  .sub{max-width:620px;margin-top:16px;color:var(--ink-2);font-size:17px}
+  main{padding:8px 0 72px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;
+    flex-direction:column;transition:.2s;box-shadow:0 1px 2px rgba(11,18,32,.04)}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cbd7e8}
+  .card h2{font-size:19px;margin-bottom:6px}
+  .model{font-size:13px;color:var(--ink-3)}
+  .model b{color:var(--ink-2);font-weight:650}
+  .card p{font-size:14.5px;color:var(--ink-2);margin:12px 0 18px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+  .tags span{font-size:11.5px;font-weight:650;color:var(--ink-2);background:#f2f5fa;border-radius:999px;padding:4px 9px}
+  .open{margin-top:auto;font-weight:700;font-size:14.5px;color:var(--brand);display:inline-flex;gap:6px}
+  .card:hover .open{gap:10px}
+  footer{border-top:1px solid var(--line);background:#fff;padding:26px 0;font-size:13px;color:var(--ink-3)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media (max-width:560px){header{padding:44px 0 28px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="kicker">Layout studies</span>
+    <h1>Mock sites</h1>
+    <p class="sub">Each card is a self-contained static site built to match the <em>structure</em> of a real
+      site — section order, hero, pricing, FAQ — with original copy and invented brands. Nothing here is
+      affiliated with the sites it is modelled on.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="grid">
+      <!-- SITES:START -->
+      <article class="card">
+        <h2>Northhost</h2>
+        <p class="model">modelled on <b>one.com</b> · hosting</p>
+        <p>Domain search in the hero, four-product grid, alternating feature splits with UI mocks, annual/monthly price toggle, FAQ accordion.</p>
+        <div class="tags"><span>domain search</span><span>pricing toggle</span><span>FAQ</span></div>
+        <a class="open" href="sites/northhost/">Open demo <span aria-hidden="true">→</span></a>
+      </article>
+      <!-- SITES:END -->
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Demo sites · original copy and code · structure only is borrowed</p>
+    <p><a href="https://github.com/Trisdaresa/mock-sites">source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>
