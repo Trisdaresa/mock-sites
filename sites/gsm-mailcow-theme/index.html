@@ -21,6 +21,7 @@
   .hx-note{display:flex;gap:10px;align-items:flex-start;padding:10px 16px;background:#fff8e6;border-bottom:1px solid #f0e2bf;
     color:#5c4a12;font:500 13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   .hx-note svg{flex:0 0 auto;margin-top:1px}
+  :root.hx-dark .hx-note{background:#1c2532;border-bottom-color:#2b3546;color:#c9d3e3}
 </style>
 </head>
 <body>
@@ -160,6 +161,7 @@
     btn.addEventListener('click', function () {
       link.disabled = !link.disabled;
       var dark = !link.disabled;
+      document.documentElement.classList.toggle('hx-dark', dark);
       btn.textContent = dark ? 'Light mode' : 'Dark mode';
       btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
     });
