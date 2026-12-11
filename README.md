@@ -42,6 +42,9 @@ Rules that keep the structure obvious as it grows:
 - **No shared assets between sites.** Duplication is cheaper than a broken demo when you
   copy one folder out to a client.
 - **No build step.** Open `index.html` directly, or serve the repo root.
+- **Reusable pieces get their own demo, not a shared library.** The dropdown / mega-menu
+  header lives in `sites/northhost-menu/` — copy its `.nav__*` CSS block and the
+  dropdown controller from `app.js` into the next site that needs one.
 - **Each site has a README** naming what was borrowed (structure only), what is mocked,
   and what would have to be wired to make it real.
 
