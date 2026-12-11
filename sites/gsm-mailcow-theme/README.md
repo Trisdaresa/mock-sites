@@ -71,6 +71,7 @@ dialogs, login page, SOGo. Expect one visual pass on 172.16.10.10 after install.
 
 ## Licence
 
-mailcow: dockerized is GPL-3.0. Running your own modified UI for your own customers is not
-distribution, so this theme creates no publishing obligation. Hand someone the files or an
-image and that changes: it must stay GPL-3.0 with source offered.
+mailcow: dockerized is GPL-3.0. Running this skin on your own instance is not distribution —
+no publishing obligation. **These files are published anyway**, on this public repo, so they
+are offered under the same terms: original CSS, reuse and modify freely. No mailcow code is
+copied here — only its documented CSS variable names and class names.
