@@ -14,6 +14,7 @@ client data.
 |---|---|---|---|
 | `northhost` | one.com | Hosting landing page: domain search, product cards, feature splits, price toggle, FAQ | [open](sites/northhost/) |
 | `northhost-menu` | one.com | Dropdown + mega-menu header with keyboard and touch handling | [open](sites/northhost-menu/) |
+| `northhost-icons` | one.com | Icon-heavy: inline SVG sprite, 12-tile feature grid, icon chips and nav | [open](sites/northhost-icons/) |
 <!-- SITES:TABLE:END -->
 
 Or browse the gallery: **https://trisdaresa.github.io/mock-sites/**
