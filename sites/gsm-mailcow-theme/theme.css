@@ -1,0 +1,364 @@
+/* =============================================================================
+   mailcow theme: "gsm" — one.com-style surface, CSS only
+   -----------------------------------------------------------------------------
+   Scope: look only. No templates, no PHP, no JS. Every function stays mailcow's.
+   Loaded after mailcow's own CSS (data/web/css/build/014-mailcow.css) and after
+   dark mode, per mailcow's theme loader.
+
+   Install:  data/web/css/themes/gsm/theme.css   (+ dark.css, theme.json)
+   Activate: System > Configuration > Options > Customize > Theme, or
+             $UI_THEME = 'gsm';  in data/web/inc/vars.local.inc.php
+
+   Change the brand: --gsm-brand below is the only colour that decides the theme.
+   ============================================================================= */
+
+:root {
+  /* ---- brand ------------------------------------------------------------ */
+  --gsm-brand:        #0a58d0;   /* one.com-ish blue. Swap this line.        */
+  --gsm-brand-dk:     #0847a8;
+  --gsm-brand-soft:   #eaf1fd;
+  --gsm-ink:          #0d1522;
+  --gsm-ink-2:        #46536b;
+  --gsm-ink-3:        #77839a;
+  --gsm-line:         #e4e8ef;
+  --gsm-line-soft:    #eef1f6;
+  --gsm-bg:           #f6f7f9;
+  --gsm-surface:      #ffffff;
+
+  /* ---- geometry (not upstream vars; referenced by the rules below) ------- */
+  --gsm-radius:       10px;
+  --gsm-radius-sm:    8px;
+  --gsm-radius-lg:    14px;
+  --gsm-shadow:       0 1px 2px rgba(13, 21, 34, .05);
+  --gsm-shadow-md:    0 2px 6px rgba(13, 21, 34, .06), 0 10px 28px rgba(13, 21, 34, .07);
+
+  /* ---- mailcow tokens --------------------------------------------------- */
+  --mc-font-family: "Inter", "Inter var", system-ui, -apple-system, "Segoe UI",
+                    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mc-font-size: 14px;
+
+  --mc-body-bg:       var(--gsm-bg);
+  --mc-body-color:    var(--gsm-ink);
+  --mc-surface:       var(--gsm-surface);
+  --mc-surface-alt:   #fafbfc;
+  --mc-text:          var(--gsm-ink);
+  --mc-text-soft:     var(--gsm-ink-2);
+  --mc-muted:         var(--gsm-ink-3);
+
+  --mc-border:        var(--gsm-line);
+  --mc-hr:            var(--gsm-line);
+  --mc-tab-border:    var(--gsm-line);
+
+  --mc-primary:        var(--gsm-brand);
+  --mc-primary-border: var(--gsm-brand-dk);
+  --mc-info:           var(--gsm-brand);
+  --mc-info-border:    var(--gsm-brand-dk);
+  --mc-link:           var(--gsm-brand);
+  --mc-link-hover:     var(--gsm-brand-dk);
+
+  --mc-btn-bg:         var(--gsm-brand);
+  --mc-btn-border:     var(--gsm-brand);
+  --mc-input-bg:       #fff;
+  --mc-input-color:    var(--gsm-ink);
+  --mc-input-border:   #d8dfe9;
+  --mc-input-disabled-bg: #f2f4f8;
+  --mc-input-disabled-color: var(--gsm-ink-3);
+  --mc-placeholder:    #98a2b3;
+
+  --mc-dropdown-bg:    #fff;
+
+  --mc-table-bg:         #fff;
+  --mc-table-stripe:     var(--gsm-surface-alt);
+  --mc-table-stripe-row: #fafbfc;
+  --mc-table-hover:      #f5f8fd;
+  --mc-table-border:     var(--gsm-line-soft);
+  --mc-table-child-bg:   var(--gsm-surface-alt);
+
+  --mc-list-header-bg:  #f4f6f9;
+  --mc-list-details-bg: #f8fafc;
+  --mc-chip-bg:         #f1f4f8;
+  --mc-progress-bg:     #e6eaf1;
+
+  --mc-btn-outline-color:      var(--gsm-ink);
+  --mc-btn-outline-border:     #d5dce7;
+  --mc-btn-outline-hover-bg:   #f4f6fa;
+  --mc-btn-outline-active-bg:  #e9eef6;
+  --mc-btn-light-active-color: #fff;
+  --mc-btn-light-active-bg:    var(--gsm-ink);
+  --mc-btn-light-active-border:var(--gsm-ink);
+  --mc-btn-dark-bg:            var(--gsm-ink);
+
+  --mc-login-color: var(--gsm-brand);
+}
+
+/* -----------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+body {
+  background: var(--gsm-bg);
+  color: var(--gsm-ink);
+  /* mailcow already applies these two vars; restated so the theme is
+     self-contained and works even if a component is not covered upstream */
+  font-family: var(--mc-font-family);
+  font-size: var(--mc-font-size);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -.005em;
+}
+
+h1, h2, h3, h4, h5, h6 { letter-spacing: -.018em; font-weight: 650; }
+h1 { font-weight: 700; }
+
+a { color: var(--gsm-brand); }
+a:hover { color: var(--gsm-brand-dk); }
+
+hr { border-top-color: var(--gsm-line); }
+
+/* -----------------------------------------------------------------------------
+   Navbar — mailcow ships `navbar navbar-light bg-light`. Bootstrap's .bg-light
+   is !important, so the override has to be too.
+   -------------------------------------------------------------------------- */
+.navbar.bg-light,
+.navbar.navbar-light {
+  background-color: #fff !important;
+  border-bottom: 1px solid var(--gsm-line);
+  box-shadow: var(--gsm-shadow);
+}
+.navbar .navbar-brand { font-weight: 700; letter-spacing: -.02em; color: var(--gsm-ink); }
+.navbar .navbar-brand img { max-height: 30px; width: auto; }
+
+.navbar-nav .nav-link {
+  color: var(--gsm-ink-2);
+  font-weight: 550;
+  border-radius: var(--gsm-radius-sm);
+  padding: 6px 10px;
+  margin: 0 1px;
+  transition: background .15s, color .15s;
+}
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus { color: var(--gsm-brand); background: var(--gsm-brand-soft); }
+.navbar-nav .nav-link.active,
+.navbar-nav .show > .nav-link { color: var(--gsm-brand); background: var(--gsm-brand-soft); }
+
+.navbar-toggler { border-color: var(--gsm-line); border-radius: var(--gsm-radius-sm); }
+
+/* -----------------------------------------------------------------------------
+   Dropdowns
+   -------------------------------------------------------------------------- */
+.dropdown-menu {
+  background: #fff;
+  border: 1px solid var(--gsm-line);
+  border-radius: var(--gsm-radius-lg);
+  box-shadow: var(--gsm-shadow-md);
+  padding: 6px;
+  margin-top: 6px;
+}
+.dropdown-item,
+.dropdown-menu > li > a {
+  border-radius: var(--gsm-radius-sm);
+  padding: 8px 12px;
+  color: var(--gsm-ink);
+  font-size: .95rem;
+}
+.dropdown-item:hover,
+.dropdown-item:focus,
+.dropdown-menu > li > a:hover {
+  background: var(--gsm-brand-soft);
+  color: var(--gsm-brand-dk);
+}
+.dropdown-item.active,
+.dropdown-item:active { background: var(--gsm-brand); color: #fff; }
+.dropdown-divider { border-top-color: var(--gsm-line-soft); }
+
+/* -----------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  border-radius: var(--gsm-radius-sm);
+  font-weight: 600;
+  padding: .44rem .95rem;
+  transition: background .15s, border-color .15s, box-shadow .15s, transform .06s;
+}
+.btn:active { transform: translateY(.5px); }
+.btn:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(10, 88, 208, .22); }
+
+.btn-primary,
+.btn-default {
+  background-color: var(--gsm-brand);
+  border-color: var(--gsm-brand);
+  box-shadow: 0 1px 2px rgba(10, 88, 208, .22);
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-default:hover {
+  background-color: var(--gsm-brand-dk);
+  border-color: var(--gsm-brand-dk);
+}
+
+.btn.btn-outline-secondary {
+  color: var(--gsm-ink);
+  border-color: #d5dce7;
+  background: #fff;
+}
+.btn.btn-outline-secondary:hover,
+.btn.btn-outline-secondary:active {
+  background: #f4f6fa;
+  border-color: #c6d0de;
+  color: var(--gsm-ink);
+}
+
+.btn-light { background: #fff; border-color: #d5dce7; color: var(--gsm-ink); }
+.btn-light:hover { background: #f4f6fa; }
+
+.btn-outline-primary { color: var(--gsm-brand); border-color: #c3d6f6; }
+.btn-outline-primary:hover { background: var(--gsm-brand-soft); color: var(--gsm-brand-dk); }
+
+.btn-xs, .btn-group-xs > .btn { border-radius: 7px; }
+
+/* -----------------------------------------------------------------------------
+   Forms
+   -------------------------------------------------------------------------- */
+.form-control,
+.form-select,
+.custom-select,
+input[type="text"], input[type="email"], input[type="password"],
+input[type="number"], input[type="search"], textarea, select {
+  border-radius: var(--gsm-radius-sm);
+  /* driven by the mailcow tokens, not literal colours, so dark.css can flip
+     them without re-declaring every attribute selector */
+  border: 1px solid var(--mc-input-border);
+  background-color: var(--mc-input-bg);
+  color: var(--gsm-ink);
+  padding: .45rem .7rem;
+  font-size: .95rem;
+  box-shadow: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.form-control:focus,
+.form-select:focus,
+input:focus, textarea:focus, select:focus {
+  border-color: var(--gsm-brand);
+  box-shadow: 0 0 0 3px rgba(10, 88, 208, .14);
+  outline: 0;
+}
+.form-control::placeholder { color: #98a2b3; }
+.form-label, label { font-weight: 600; color: var(--gsm-ink-2); font-size: .9rem; }
+.form-check-input:checked { background-color: var(--gsm-brand); border-color: var(--gsm-brand); }
+
+/* -----------------------------------------------------------------------------
+   Tables — the densest part of mailcow; light borders, calm header, roomy rows
+   -------------------------------------------------------------------------- */
+.table {
+  background: #fff;
+  border-radius: var(--gsm-radius-lg);
+  color: var(--gsm-ink);
+  margin-bottom: 0;
+  /* Bootstrap paints cells from its own variables, not from inherited color —
+     without these the cell text stays black in dark mode. */
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--gsm-ink);
+  --bs-table-hover-color: var(--gsm-ink);
+  --bs-table-striped-color: var(--gsm-ink);
+  --bs-table-border-color: var(--gsm-line-soft);
+}
+.table > :not(caption) > * > * { border-bottom-color: var(--gsm-line-soft); }
+.table > thead th,
+.table thead th {
+  background: #f7f9fb;
+  border-bottom: 1px solid var(--gsm-line);
+  color: var(--gsm-ink-3);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: .65rem .85rem;
+  white-space: nowrap;
+}
+.table > tbody > tr > td,
+.table tbody td {
+  padding: .7rem .85rem;
+  vertical-align: middle;
+  border-top: 1px solid var(--gsm-line-soft);
+}
+.table-hover > tbody > tr:hover > *,
+.table tbody tr:hover > td { background: #f5f8fd; }
+.table-striped > tbody > tr:nth-of-type(odd) > * { background: #fbfcfe; }
+
+/* DataTables chrome */
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+  border-radius: var(--gsm-radius-sm);
+  border: 1px solid var(--mc-input-border);
+  background-color: var(--mc-input-bg);
+}
+.dataTables_wrapper .dt-buttons .btn { margin-right: 4px; }
+
+/* -----------------------------------------------------------------------------
+   Tabs, panels, cards, modals
+   -------------------------------------------------------------------------- */
+.nav-tabs { border-bottom: 1px solid var(--gsm-line); }
+.nav-tabs .nav-link {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--gsm-ink-3);
+  font-weight: 600;
+  padding: .6rem .9rem;
+}
+.nav-tabs .nav-link:hover { color: var(--gsm-brand); border-bottom-color: #cfdcf5; }
+.nav-tabs .nav-link.active {
+  color: var(--gsm-brand);
+  background: transparent;
+  border-bottom-color: var(--gsm-brand);
+}
+
+.card, .panel, .panel-default, .well {
+  background: #fff;
+  border: 1px solid var(--gsm-line);
+  border-radius: var(--gsm-radius-lg);
+  box-shadow: var(--gsm-shadow);
+}
+.card-header, .panel-heading {
+  background: #fff;
+  border-bottom: 1px solid var(--gsm-line-soft);
+  border-radius: var(--gsm-radius-lg) var(--gsm-radius-lg) 0 0 !important;
+  font-weight: 650;
+}
+.panel-body, .card-body { padding: 1rem 1.1rem; }
+
+.modal-content {
+  border: 0;
+  border-radius: var(--gsm-radius-lg);
+  box-shadow: 0 24px 60px rgba(13, 21, 34, .18);
+}
+.modal-header, .modal-footer { border-color: var(--gsm-line-soft); }
+
+/* -----------------------------------------------------------------------------
+   Small parts
+   -------------------------------------------------------------------------- */
+.badge { border-radius: 999px; font-weight: 650; letter-spacing: .01em; padding: .38em .62em; }
+.alert { border-radius: var(--gsm-radius); border-width: 1px; }
+.progress { border-radius: 999px; height: .5rem; background: var(--gsm-line-soft); }
+.progress-bar { background-color: var(--gsm-brand); }
+
+.pagination .page-link { border-color: var(--gsm-line); color: var(--gsm-ink-2); }
+.pagination .page-item.active .page-link {
+  background: var(--gsm-brand); border-color: var(--gsm-brand);
+}
+
+/* focus ring on anything keyboard-reachable */
+a:focus-visible, button:focus-visible, .nav-link:focus-visible {
+  outline: 2px solid var(--gsm-brand);
+  outline-offset: 2px;
+}
+
+/* thin, quiet scrollbars where the browser allows it */
+* { scrollbar-width: thin; scrollbar-color: #cbd3e0 transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: #cbd3e0; border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* print: drop the chrome, keep the data */
+@media print {
+  .navbar, .dropdown-menu { display: none !important; }
+  body { background: #fff; }
+}

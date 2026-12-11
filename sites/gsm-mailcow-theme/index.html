@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gsm — mailcow UI skin preview</title>
+<meta name="description" content="CSS-only reskin of the mailcow admin UI: white surfaces, one blue accent, soft radii, light and dark. Preview harness with real mailcow class names.">
+<link rel="stylesheet" href="assets/bootstrap.min.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="dark.css" id="darkcss" disabled>
+<style>
+  /* ---- harness chrome, not part of the theme ---------------------------- */
+  .hx-bar{position:sticky;top:0;z-index:2000;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:10px 16px;background:#0d1522;color:#e8ecf3;font:500 13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .hx-bar b{font-weight:700;letter-spacing:-.01em}
+  .hx-bar span.sep{opacity:.35}
+  .hx-bar a{color:#9dc0ff;text-decoration:none}
+  .hx-bar a:hover{text-decoration:underline}
+  .hx-bar .btn{font-size:12.5px;padding:5px 11px;border-radius:7px;border:1px solid #2b3546;background:#18202c;color:#e8ecf3;cursor:pointer}
+  .hx-bar .btn:hover{background:#202b3a}
+  .hx-note{display:flex;gap:10px;align-items:flex-start;padding:10px 16px;background:#fff8e6;border-bottom:1px solid #f0e2bf;
+    color:#5c4a12;font:500 13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .hx-note svg{flex:0 0 auto;margin-top:1px}
+</style>
+</head>
+<body>
+
+<div class="hx-bar">
+  <b>mailcow admin UI</b> <span class="sep">·</span> skin preview
+  <span class="sep">·</span>
+  <button class="btn" id="toggle" aria-pressed="false">Dark mode</button>
+  <span class="sep">·</span>
+  <a href="theme.css" download>theme.css</a>
+  <a href="dark.css" download>dark.css</a>
+  <a href="install.sh" download>install.sh</a>
+</div>
+
+<div class="hx-note">
+  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></g></svg>
+  <span>Preview harness — Bootstrap 5.3.3 plus the class names mailcow actually uses
+  (<code>navbar navbar-expand-lg navbar-light bg-light</code>, <code>nav-tabs</code>,
+  <code>table table-hover</code>, <code>form-control</code>, <code>btn btn-outline-secondary</code>).
+  The deliverable is <code>theme.css</code> + <code>dark.css</code>; mailcow keeps every function.
+  Install with <code>install.sh</code>, then System → Configuration → Options → Customize → Theme.</span>
+</div>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top p-0">
+  <div class="container-fluid px-3">
+    <a class="navbar-brand py-2" href="#">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a58d0"/><path d="M8 22V10l16 12V10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="ms-2">northhost mail</span>
+    </a>
+    <div class="navbar-collapse collapse show">
+      <ul class="navbar-nav">
+        <li class="nav-item dropdown"><a class="nav-link dropdown-toggle active" href="#">Email</a></li>
+        <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#">System</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Quarantine</a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#">admin@northhost.test</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid px-3 py-3">
+  <ul class="nav nav-tabs mb-3">
+    <li class="nav-item"><a class="nav-link" href="#">Domains</a></li>
+    <li class="nav-item"><a class="nav-link active" href="#">Mailboxes</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Aliases</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Resources</a></li>
+  </ul>
+
+  <div class="card mb-3">
+    <div class="card-header d-flex align-items-center justify-content-between">
+      <span>Mailboxes</span>
+      <div>
+        <button class="btn btn-primary btn-sm">Add mailbox</button>
+        <button class="btn btn-outline-secondary btn-sm">Export</button>
+        <button class="btn btn-light btn-xs">Refresh</button>
+      </div>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr><th>Username</th><th>Domain</th><th>Quota</th><th>Used</th><th>Active</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>trisdaresa@globalskillsmeet.com</td><td>globalskillsmeet.com</td><td>10 GiB</td>
+            <td><div class="progress"><div class="progress-bar" style="width:34%"></div></div><small class="text-muted">3.4 / 10 GiB</small></td>
+            <td><span class="badge bg-success">active</span></td>
+            <td class="text-end"><button class="btn btn-outline-secondary btn-xs">Edit</button></td>
+          </tr>
+          <tr>
+            <td>info@globalskillsmeet.com</td><td>globalskillsmeet.com</td><td>5 GiB</td>
+            <td><div class="progress"><div class="progress-bar" style="width:78%"></div></div><small class="text-muted">3.9 / 5 GiB</small></td>
+            <td><span class="badge bg-success">active</span></td>
+            <td class="text-end"><button class="btn btn-outline-secondary btn-xs">Edit</button></td>
+          </tr>
+          <tr>
+            <td>noreply@theccm.uk</td><td>theccm.uk</td><td>1 GiB</td>
+            <td><div class="progress"><div class="progress-bar" style="width:12%"></div></div><small class="text-muted">122 / 1024 MiB</small></td>
+            <td><span class="badge bg-secondary">disabled</span></td>
+            <td class="text-end"><button class="btn btn-outline-secondary btn-xs">Edit</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="card">
+        <div class="card-header">Add mailbox</div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label" for="mb">Mailbox</label>
+            <input class="form-control" id="mb" value="sales@globalskillsmeet.com">
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-sm-6">
+              <label class="form-label" for="q">Quota (GiB)</label>
+              <input class="form-control" id="q" type="number" value="10">
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="tls">TLS policy</label>
+              <select class="form-select" id="tls"><option>default</option><option>enforce</option><option>none</option></select>
+            </div>
+          </div>
+          <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" id="act" checked>
+            <label class="form-check-label" for="act">Active</label>
+          </div>
+          <button class="btn btn-primary">Add</button>
+          <button class="btn btn-outline-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="alert alert-info mb-3">DKIM key is present and published for globalskillsmeet.com.</div>
+      <div class="card">
+        <div class="card-header">Domain quota</div>
+        <div class="card-body">
+          <p class="mb-2 text-muted small">globalskillsmeet.com — 8 of 20 mailboxes</p>
+          <div class="progress mb-3"><div class="progress-bar" style="width:40%"></div></div>
+          <p class="mb-0"><a href="#">Manage domain</a> · <a href="#">DKIM</a> · <a href="#">Aliases</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // harness-only: flip dark.css on and off
+  (function () {
+    var link = document.getElementById('darkcss');
+    var btn = document.getElementById('toggle');
+    btn.addEventListener('click', function () {
+      link.disabled = !link.disabled;
+      var dark = !link.disabled;
+      btn.textContent = dark ? 'Light mode' : 'Dark mode';
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    });
+  })();
+</script>
+</body>
+</html>

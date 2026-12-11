@@ -1,0 +1,104 @@
+/* mailcow theme "gsm" — dark mode
+   Same accent, inverted surfaces. Loaded after mailcow's dark mode. */
+
+:root {
+  --gsm-brand:      #5b9bff;
+  --gsm-brand-dk:   #7db2ff;
+  --gsm-brand-soft: #17233a;
+  --gsm-ink:        #e8ecf3;
+  --gsm-ink-2:      #b3bdcf;
+  --gsm-ink-3:      #8d99ad;
+  --gsm-line:       #2b3546;
+  --gsm-line-soft:  #232c3b;
+  --gsm-bg:         #101720;
+  --gsm-surface:    #18202c;
+
+  --mc-body-bg:     var(--gsm-bg);
+  --mc-body-color:  var(--gsm-ink);
+  --mc-surface:     var(--gsm-surface);
+  --mc-surface-alt: #1c2532;
+  --mc-text:        var(--gsm-ink);
+  --mc-text-soft:   var(--gsm-ink-2);
+  --mc-muted:       var(--gsm-ink-3);
+  --mc-border:      var(--gsm-line);
+  --mc-hr:          var(--gsm-line);
+  --mc-tab-border:  var(--gsm-line);
+  --mc-link:        var(--gsm-brand);
+  --mc-link-hover:  var(--gsm-brand-dk);
+  --mc-primary:     var(--gsm-brand);
+  --mc-primary-border: var(--gsm-brand);
+
+  --mc-input-bg:      #1c2532;
+  --mc-input-color:   var(--gsm-ink);
+  --mc-input-border:  #33405a;
+  --mc-input-disabled-bg: #232c3b;
+  --mc-placeholder:   #7a869b;
+
+  --mc-dropdown-bg:   var(--gsm-surface);
+  --mc-table-bg:      var(--gsm-surface);
+  --mc-table-stripe:  #1b2431;
+  --mc-table-stripe-row: #1b2431;
+  --mc-table-hover:   #202b3a;
+  --mc-table-border:  var(--gsm-line-soft);
+  --mc-table-child-bg:#1c2532;
+  --mc-list-header-bg:  #1c2532;
+  --mc-list-details-bg: #202b3a;
+  --mc-chip-bg:       #202b3a;
+  --mc-progress-bg:   #2b3546;
+  --mc-btn-outline-color: var(--gsm-ink);
+  --mc-btn-outline-border: #33405a;
+  --mc-btn-outline-hover-bg: #202b3a;
+  --mc-btn-outline-active-bg: #26313f;
+}
+
+body { background: var(--gsm-bg); color: var(--gsm-ink); }
+
+.navbar.bg-light, .navbar.navbar-light {
+  background-color: var(--gsm-surface) !important;
+  border-bottom-color: var(--gsm-line);
+}
+.navbar .navbar-brand { color: var(--gsm-ink); }
+.navbar-nav .nav-link { color: var(--gsm-ink-2); }
+.navbar-nav .nav-link:hover { color: var(--gsm-brand); background: var(--gsm-brand-soft); }
+
+.dropdown-menu { background: var(--gsm-surface); border-color: var(--gsm-line); }
+.dropdown-item { color: var(--gsm-ink); }
+.dropdown-item:hover, .dropdown-item:focus { background: var(--gsm-brand-soft); color: var(--gsm-brand-dk); }
+
+.form-control, .form-select, .custom-select, textarea, select, input {
+  background-color: var(--mc-input-bg);
+  color: var(--gsm-ink);
+  border-color: var(--mc-input-border);
+}
+.form-control::placeholder { color: var(--mc-placeholder); }
+
+.table {
+  background: var(--gsm-surface);
+  color: var(--gsm-ink);
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--gsm-ink);
+  --bs-table-hover-color: var(--gsm-ink);
+  --bs-table-striped-color: var(--gsm-ink);
+  --bs-table-border-color: var(--gsm-line-soft);
+}
+.table > thead th, .table thead th {
+  background: #1c2532;
+  color: var(--gsm-ink-3);
+  border-bottom-color: var(--gsm-line);
+}
+.table > tbody > tr > td, .table tbody td { border-top-color: var(--gsm-line-soft); }
+.table-hover > tbody > tr:hover > *, .table tbody tr:hover > td { background: #202b3a; }
+.table-striped > tbody > tr:nth-of-type(odd) > * { background: #1b2431; }
+
+.nav-tabs .nav-link { color: var(--gsm-ink-3); }
+.nav-tabs .nav-link.active { color: var(--gsm-brand); }
+.card, .panel, .panel-default, .well { background: var(--gsm-surface); border-color: var(--gsm-line); }
+.card-header, .panel-heading { background: var(--gsm-surface); border-bottom-color: var(--gsm-line-soft); }
+.modal-content { background: var(--gsm-surface); }
+.alert { background: #1c2532; border-color: #2d3a4e; color: var(--gsm-ink); }
+.btn-light { background: #1c2532; border-color: #33405a; color: var(--gsm-ink); }
+.btn-light:hover { background: #202b3a; }
+.btn.btn-outline-secondary { background: transparent; color: var(--gsm-ink); border-color: #33405a; }
+.btn.btn-outline-secondary:hover { background: #202b3a; }
+* { scrollbar-color: #3a465c transparent; }
+*::-webkit-scrollbar-thumb { background: #3a465c; background-clip: content-box; }
