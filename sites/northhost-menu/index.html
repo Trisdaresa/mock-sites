@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northhost — dropdown navigation demo</title>
+<meta name="description" content="Variant of the Northhost hosting page demonstrating a dropdown / mega-menu navigation with keyboard support.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230057ff'/><path d='M8 22V10l16 12V10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="logo" href="#" aria-label="Northhost home">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0057ff"/><path d="M8 22V10l16 12V10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>northhost</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Main">
+      <div class="nav__item">
+        <button class="nav__link nav__toggle" id="tgl-domains" aria-expanded="false" aria-controls="menu-domains" aria-haspopup="true">
+          Domains <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav__menu" id="menu-domains" role="group" aria-labelledby="tgl-domains" hidden>
+          <a href="#domains"><b>Search a domain</b><span>Check availability across 40+ TLDs</span></a>
+          <a href="#pricing"><b>Transfer a domain</b><span>Move in, keep the remaining term</span></a>
+          <a href="#features"><b>DNS &amp; records</b><span>A, MX, TXT and propagation checks</span></a>
+          <a href="#pricing"><b>WHOIS privacy</b><span>Included on every registration</span></a>
+        </div>
+      </div>
+
+      <div class="nav__item">
+        <button class="nav__link nav__toggle" id="tgl-hosting" aria-expanded="false" aria-controls="menu-hosting" aria-haspopup="true">
+          Hosting <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav__menu nav__menu--wide" id="menu-hosting" role="group" aria-labelledby="tgl-hosting" hidden>
+          <div class="nav__cols">
+            <div>
+              <h5>Shared</h5>
+              <a href="#pricing">Starter<span>1 site · 10 GB</span></a>
+              <a href="#pricing">Business<span>10 sites · 100 GB</span></a>
+              <a href="#pricing">Pro<span>Unlimited · 300 GB</span></a>
+            </div>
+            <div>
+              <h5>Managed</h5>
+              <a href="#features">Managed WordPress<span>Staging, CDN, patching</span></a>
+              <a href="#features">E-commerce<span>WooCommerce ready</span></a>
+              <a href="#support">Migration<span>Done for you, free</span></a>
+            </div>
+          </div>
+          <div class="nav__foot"><a href="#pricing">Compare all plans <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+
+      <div class="nav__item">
+        <button class="nav__link nav__toggle" id="tgl-email" aria-expanded="false" aria-controls="menu-email" aria-haspopup="true">
+          Email <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="nav__menu" id="menu-email" role="group" aria-labelledby="tgl-email" hidden>
+          <a href="#products"><b>Business mailboxes</b><span>you@yourdomain.com, IMAP</span></a>
+          <a href="#features"><b>Webmail</b><span>Calendar and contacts included</span></a>
+          <a href="#features"><b>Deliverability</b><span>SPF, DKIM and DMARC preset</span></a>
+        </div>
+      </div>
+
+      <a class="nav__link" href="#pricing">Pricing</a>
+      <a class="nav__link" href="#support">Support</a>
+
+      <div class="nav__mobile-cta">
+        <a class="btn btn--ghost" href="#pricing">Log in</a>
+        <a class="btn btn--primary" href="#pricing">Get started</a>
+      </div>
+    </nav>
+
+    <div class="hdr__actions">
+      <a class="link-quiet" href="#pricing">Log in</a>
+      <a class="btn btn--primary btn--sm" href="#pricing">Get started</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="domains">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <p class="eyebrow">Domain · Hosting · Email · Builder</p>
+      <h1>Type your idea.<br>Launch your website.</h1>
+      <p class="hero__sub">Own the domain, host the site, run the mailbox — all from one dashboard, one invoice, one support team. No code required.</p>
+
+      <form class="search" id="domain-form" autocomplete="off" novalidate>
+        <label class="sr-only" for="domain-input">Search for a domain name</label>
+        <div class="search__field">
+          <svg class="search__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="domain-input" name="domain" type="text" placeholder="yourbusiness.com" spellcheck="false" inputmode="url">
+          <button class="btn btn--primary search__btn" type="submit">Search</button>
+        </div>
+        <div class="search__tlds" role="list">
+          <span role="listitem">.com <b>$9.90</b></span>
+          <span role="listitem">.net <b>$11.90</b></span>
+          <span role="listitem">.co <b>$13.90</b></span>
+          <span role="listitem">.id <b>$14.90</b></span>
+          <span role="listitem">.store <b>$6.90</b></span>
+        </div>
+      </form>
+
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="#pricing">Start free trial</a>
+        <a class="btn btn--ghost btn--lg" href="#features">See features</a>
+      </div>
+      <p class="hero__fine">30-day money-back guarantee · Free SSL · No setup fee</p>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <section class="trust">
+    <div class="wrap trust__in">
+      <div class="trust__stat"><b>1.4M</b><span>websites hosted</span></div>
+      <div class="trust__stat"><b>24/7</b><span>human support</span></div>
+      <div class="trust__stat"><b>99.98%</b><span>uptime, 12 mo</span></div>
+      <div class="trust__stat"><b>3 min</b><span>median first reply</span></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="sec" id="products">
+    <div class="wrap">
+      <header class="sec__head">
+        <h2>Everything your business needs online</h2>
+        <p>Buy one piece or the whole stack. They are built to work together — a domain points at hosting, hosting issues SSL, mailboxes live on the same name.</p>
+      </header>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card__ico" data-tone="blue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <h3>Domain names</h3>
+          <p>Claim the name customers will type for years. Free for the first year on annual hosting plans, with WHOIS privacy included.</p>
+          <ul class="ticks">
+            <li>Free WHOIS privacy</li>
+            <li>DNS you actually control</li>
+            <li>Automatic renewal reminders</li>
+          </ul>
+          <a class="card__link" href="#pricing">From $9.90/yr <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div class="card__ico" data-tone="green"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="18" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="7.5" r="1" fill="currentColor"/><circle cx="7" cy="16.5" r="1" fill="currentColor"/></svg></div>
+          <h3>Web hosting</h3>
+          <p>NVMe storage, PHP 8, one-click WordPress, staging sites and daily snapshots. Sized from a single landing page up to a busy store.</p>
+          <ul class="ticks">
+            <li>Free SSL, auto-renewing</li>
+            <li>Daily backups, 30-day retention</li>
+            <li>Staging with one-click promote</li>
+          </ul>
+          <a class="card__link" href="#pricing">From $2.90/mo <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div class="card__ico" data-tone="violet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+          <h3>Business email</h3>
+          <p>you@yourdomain.com on IMAP, with webmail, calendar and contacts. Shared mailboxes and aliases for small teams.</p>
+          <ul class="ticks">
+            <li>10 GB per mailbox</li>
+            <li>SPF, DKIM, DMARC preconfigured</li>
+            <li>Works with Outlook &amp; iPhone</li>
+          </ul>
+          <a class="card__link" href="#pricing">From $1.20/mailbox <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card card--pop">
+          <span class="pill">New</span>
+          <div class="card__ico" data-tone="amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <h3>AI website builder</h3>
+          <p>Describe the business in a sentence. Get a drafted site — copy, sections, images — then edit it like a slide deck.</p>
+          <ul class="ticks">
+            <li>Draft in under 60 seconds</li>
+            <li>Editable copy, no lock-in</li>
+            <li>Publishes straight to your domain</li>
+          </ul>
+          <a class="card__link" href="#pricing">Included in all plans <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="sec sec--alt" id="features">
+    <div class="wrap">
+      <header class="sec__head">
+        <h2>Built so you don't have to think about it</h2>
+        <p>The boring parts are the parts that break. These are handled before you log in.</p>
+      </header>
+
+      <div class="split">
+        <div class="split__txt">
+          <span class="badge">Security</span>
+          <h3>SSL, backups and patches, without tickets</h3>
+          <p>Every domain gets a certificate the moment DNS resolves, renewed automatically. Nightly snapshots are kept for 30 days and restorable per-file, not just whole-site.</p>
+          <ul class="ticks ticks--lg">
+            <li>Let's Encrypt + fallback CA, auto-renewed</li>
+            <li>Per-file restore from any of the last 30 snapshots</li>
+            <li>WAF and brute-force blocking on by default</li>
+          </ul>
+        </div>
+        <div class="split__viz">
+          <div class="viz">
+            <div class="viz__row"><span class="dot dot--ok"></span> TLS certificate <b>valid · 89 days</b></div>
+            <div class="viz__row"><span class="dot dot--ok"></span> Last snapshot <b>today 03:00</b></div>
+            <div class="viz__row"><span class="dot dot--ok"></span> Blocked attempts <b>1,284 / 24h</b></div>
+            <div class="viz__row"><span class="dot dot--ok"></span> PHP version <b>8.3 · patched</b></div>
+            <div class="viz__bar"><i style="width:99.98%"></i></div>
+            <div class="viz__cap">Uptime, trailing 12 months · 99.98%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="split split--rev">
+        <div class="split__txt">
+          <span class="badge">Control</span>
+          <h3>One dashboard, four products, no upsell maze</h3>
+          <p>Domain, site, mailboxes and invoices sit under one login. Change DNS without leaving the page where you bought the domain.</p>
+          <ul class="ticks ticks--lg">
+            <li>DNS editor with live propagation check</li>
+            <li>Sub-accounts for staff, scoped per site</li>
+            <li>Invoices and VAT receipts in one place</li>
+          </ul>
+        </div>
+        <div class="split__viz">
+          <div class="viz viz--list">
+            <div class="viz__item"><b>yourbusiness.com</b><span>expires 12 Mar 2027</span></div>
+            <div class="viz__item"><b>www · A record</b><span>→ 203.0.113.10</span></div>
+            <div class="viz__item"><b>MX · mail</b><span>priority 10</span></div>
+            <div class="viz__item"><b>TXT · SPF</b><span>v=spf1 include:_spf…</span></div>
+            <div class="viz__item viz__item--ok"><b>DKIM</b><span>verified</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="split__txt">
+          <span class="badge">Support</span>
+          <h3>People who answer, not a ticket queue</h3>
+          <p>Chat and email, 24/7, staffed by the same team that runs the platform. Median first reply is under three minutes; the helpdesk has 400+ articles if you'd rather self-serve.</p>
+          <ul class="ticks ticks--lg">
+            <li>Live chat, 24/7/365</li>
+            <li>Email replies within 24h, usually far less</li>
+            <li>Free migration from your current host</li>
+          </ul>
+        </div>
+        <div class="split__viz">
+          <div class="viz viz--chat">
+            <div class="msg msg--in">Hi — my site shows a certificate warning after I moved DNS. <span>09:41</span></div>
+            <div class="msg msg--out">Found it: the A record still points at the old host, so the cert is being served for the wrong name. Fixing the record now. <span>09:43</span></div>
+            <div class="msg msg--in">That did it. Thanks! <span>09:46</span></div>
+            <div class="viz__cap">Real support pattern · median first reply 2m 48s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="sec" id="customers">
+    <div class="wrap">
+      <header class="sec__head">
+        <h2>Trusted by small businesses like yours</h2>
+      </header>
+      <div class="quotes">
+        <figure class="quote">
+          <blockquote>“We aren't tech people. The point is that we never had to think about the technical part — it just kept working through two rebrands.”</blockquote>
+          <figcaption><span class="ava" aria-hidden="true">JE</span><b>Johan E.</b> founder, accounting firm</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>“Moved four domains and the mailboxes in an afternoon. Support did the DNS cutover with me on chat instead of sending me a wiki link.”</blockquote>
+          <figcaption><span class="ava" aria-hidden="true">RS</span><b>Rina S.</b> owner, design studio</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>“The per-file restore saved us. A plugin overwrote a template; we pulled back the single file instead of rolling the whole site back a day.”</blockquote>
+          <figcaption><span class="ava" aria-hidden="true">MK</span><b>Marcus K.</b> e-commerce manager</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="sec sec--alt" id="pricing">
+    <div class="wrap">
+      <header class="sec__head">
+        <h2>Simple plans, no surprise renewal jump</h2>
+        <p>Prices shown per month, billed annually. Cancel inside 30 days for a full refund.</p>
+      </header>
+
+      <div class="toggle" role="group" aria-label="Billing period">
+        <button class="toggle__btn is-on" data-cycle="year" aria-pressed="true">Annual <span class="save">save up to 40%</span></button>
+        <button class="toggle__btn" data-cycle="month" aria-pressed="false">Monthly</button>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <h3>Starter</h3>
+          <p class="plan__for">One site, one person</p>
+          <p class="plan__price"><span class="cur">$</span><span class="amt" data-year="2.90" data-month="4.90">2.90</span><span class="per">/mo</span></p>
+          <p class="plan__note" data-year="billed $34.80/yr · renews at $4.90/mo" data-month="billed monthly · cancel anytime">billed $34.80/yr · renews at $4.90/mo</p>
+          <a class="btn btn--ghost btn--full" href="#pricing">Choose Starter</a>
+          <ul class="ticks">
+            <li>1 website · 10 GB NVMe</li>
+            <li>1 free domain, first year</li>
+            <li>Free SSL</li>
+            <li>Weekly backups</li>
+            <li>1 mailbox, 10 GB</li>
+          </ul>
+        </article>
+
+        <article class="plan plan--best">
+          <span class="pill pill--center">Most popular</span>
+          <h3>Business</h3>
+          <p class="plan__for">A growing site with a team</p>
+          <p class="plan__price"><span class="cur">$</span><span class="amt" data-year="6.90" data-month="10.90">6.90</span><span class="per">/mo</span></p>
+          <p class="plan__note" data-year="billed $82.80/yr · renews at $10.90/mo" data-month="billed monthly · cancel anytime">billed $82.80/yr · renews at $10.90/mo</p>
+          <a class="btn btn--primary btn--full" href="#pricing">Choose Business</a>
+          <ul class="ticks">
+            <li>10 websites · 100 GB NVMe</li>
+            <li>2 free domains, first year</li>
+            <li>Daily backups, 30-day retention</li>
+            <li>Staging + one-click promote</li>
+            <li>10 mailboxes, 10 GB each</li>
+            <li>Free migration</li>
+          </ul>
+        </article>
+
+        <article class="plan">
+          <h3>Pro</h3>
+          <p class="plan__for">Stores and heavier traffic</p>
+          <p class="plan__price"><span class="cur">$</span><span class="amt" data-year="14.90" data-month="22.90">14.90</span><span class="per">/mo</span></p>
+          <p class="plan__note" data-year="billed $178.80/yr · renews at $22.90/mo" data-month="billed monthly · cancel anytime">billed $178.80/yr · renews at $22.90/mo</p>
+          <a class="btn btn--ghost btn--full" href="#pricing">Choose Pro</a>
+          <ul class="ticks">
+            <li>Unlimited websites · 300 GB NVMe</li>
+            <li>5 free domains, first year</li>
+            <li>Dedicated IP available</li>
+            <li>Hourly backups</li>
+            <li>Unlimited mailboxes</li>
+            <li>Priority chat queue</li>
+          </ul>
+        </article>
+      </div>
+      <p class="plans__fine">Prices exclude VAT where applicable. Domain renewals billed at standard rate after the first year.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq">
+    <div class="wrap wrap--narrow">
+      <header class="sec__head">
+        <h2>Questions, answered</h2>
+      </header>
+      <div class="faq" id="faq-list">
+        <details open>
+          <summary>Can I move my existing site here?</summary>
+          <p>Yes. Business and Pro include a free migration: we copy the files, database and mailboxes, then schedule the DNS cutover with you. Starter can self-migrate with the backup importer.</p>
+        </details>
+        <details>
+          <summary>What happens when the intro price ends?</summary>
+          <p>At checkout the renewal price is shown next to the intro price, and it's also in your confirmation email. Nothing changes silently — the invoice states the new rate before it's charged.</p>
+        </details>
+        <details>
+          <summary>Do I get a real certificate, or a shared one?</summary>
+          <p>Your own Let's Encrypt certificate per domain, issued and renewed automatically. If issuance fails, a fallback CA is used so you never serve an expired cert.</p>
+        </details>
+        <details>
+          <summary>Can I run WordPress, or do I have to use the builder?</summary>
+          <p>Both. One-click WordPress with staging, or the AI builder — or neither, if you'd rather upload static files over SFTP. The plan doesn't change based on which you pick.</p>
+        </details>
+        <details>
+          <summary>What support do I get?</summary>
+          <p>24/7 live chat and email on every plan, staffed by the platform team rather than an outsourced desk. Median first reply is under three minutes; Pro gets a priority queue.</p>
+        </details>
+        <details>
+          <summary>How do refunds work?</summary>
+          <p>Full refund within 30 days of purchase, minus domain registration fees which are charged to us at cost. Cancel from the dashboard; no phone call required.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORT / CTA -->
+  <section class="sec sec--alt" id="support">
+    <div class="wrap">
+      <header class="sec__head">
+        <h2>Need help? We're here.</h2>
+      </header>
+      <div class="support">
+        <a class="sup" href="#support">
+          <h3>Chat with us</h3>
+          <p>24/7/365, median first reply under three minutes.</p>
+          <span class="card__link">Open chat <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="sup" href="#support">
+          <h3>Email support</h3>
+          <p>Answers within 24 hours, all year, with a real name at the bottom.</p>
+          <span class="card__link">Send an email <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="sup" href="#faq">
+          <h3>Helpdesk</h3>
+          <p>400+ guides on domains, DNS, email clients and WordPress.</p>
+          <span class="card__link">Browse articles <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+
+      <div class="cta">
+        <div>
+          <h3>Ready to put the business online?</h3>
+          <p>30-day money-back guarantee. Free domain in the first year. Cancel whenever.</p>
+        </div>
+        <a class="btn btn--primary btn--lg" href="#pricing">Start free trial</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <div class="ftr__brand">
+      <a class="logo logo--ftr" href="#">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0057ff"/><path d="M8 22V10l16 12V10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>northhost</span>
+      </a>
+      <p>Domains, hosting, email and a website builder for small businesses that would rather run the business.</p>
+    </div>
+    <nav class="ftr__cols" aria-label="Footer">
+      <div>
+        <h4>Products</h4>
+        <a href="#domains">Domain names</a>
+        <a href="#products">Web hosting</a>
+        <a href="#products">Business email</a>
+        <a href="#features">Website builder</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#customers">Customers</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#support">Contact</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="#support">Helpdesk</a>
+        <a href="#support">System status</a>
+        <a href="#faq">Migration guide</a>
+        <a href="#faq">Refund policy</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="#faq">Terms of service</a>
+        <a href="#faq">Privacy policy</a>
+        <a href="#faq">Cookie policy</a>
+        <a href="#faq">Acceptable use</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap ftr__bottom">
+    <p>© <span id="yr">2026</span> Northhost. Demo site — not affiliated with one.com.</p>
+    <p>Prices in USD. VAT added where applicable.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

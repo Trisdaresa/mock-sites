@@ -13,6 +13,7 @@ client data.
 | Site | Modelled on | What it demonstrates | Preview |
 |---|---|---|---|
 | `northhost` | one.com | Hosting landing page: domain search, product cards, feature splits, price toggle, FAQ | [open](sites/northhost/) |
+| `northhost-menu` | one.com | Dropdown + mega-menu header with keyboard and touch handling | [open](sites/northhost-menu/) |
 <!-- SITES:TABLE:END -->
 
 Or browse the gallery: **https://trisdaresa.github.io/mock-sites/**
